@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scénarimages — Clinique Vermillon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3ede2; --ink: #211c17; --ink-soft: #5c554c; --rule: #ddd3c1;
+    --accent: #b3461e; --surface: #fbf8f2;
+    --serif: "Fraunces", Georgia, serif; --sans: "DM Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace; --pad: clamp(20px, 4vw, 56px);
+  }
+  * , *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--pad); }
+
+  /* page head */
+  .phead { padding: clamp(36px,6vw,72px) 0 clamp(24px,4vw,44px); border-bottom: 1px solid var(--rule); }
+  .phead .back { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; margin-bottom: 26px; }
+  .phead .back:hover { color: var(--accent); }
+  .phead .kick { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .phead h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px,6vw,68px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 18px; }
+  .phead h1 em { font-style: italic; color: var(--accent); }
+  .phead p { font-size: clamp(16px,1.6vw,19px); color: var(--ink-soft); max-width: 60ch; margin: 0; text-wrap: pretty; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 26px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .meta-line b { color: var(--ink); font-weight: 500; }
+
+  /* scenarimage block */
+  .scene { padding: clamp(40px,6vw,80px) 0; border-bottom: 1px solid var(--rule); }
+  .scene-head { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: end; margin-bottom: 38px; }
+  @media (max-width: 860px) { .scene-head { grid-template-columns: 1fr; gap: 20px; } }
+  .persona { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px -16px rgba(33,28,23,.3); }
+  .persona .ptop { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+  .persona .avatar { width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 22px; font-weight: 600; color: #fff; }
+  .persona .ptop > div:last-child { min-width: 0; }
+  .persona h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0; line-height: 1.05; white-space: nowrap; }
+  .persona .ptag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
+  .persona dl { margin: 0; display: grid; gap: 9px; }
+  .persona .prow { display: grid; grid-template-columns: 88px 1fr; gap: 10px; font-size: 12.5px; padding-top: 9px; border-top: 1px dashed var(--rule); }
+  .persona .prow dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); padding-top: 2px; }
+  .persona .prow dd { margin: 0; }
+  .persona .goal { margin-top: 14px; padding: 12px 13px; border-radius: 11px; background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: 13px; }
+  .persona .goal b { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+
+  .scene-intro .snum { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .scene-intro h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px,3.4vw,40px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 12px; }
+  .scene-intro h2 em { font-style: italic; color: var(--accent); }
+  .scene-intro p { font-size: 15.5px; color: var(--ink-soft); margin: 0; max-width: 52ch; }
+  .theme-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; }
+  .theme-chip .sw { display: flex; gap: 3px; }
+  .theme-chip .sw i { width: 11px; height: 11px; border-radius: 3px; }
+
+  /* frame strip */
+  .strip { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0; align-items: start; }
+  @media (max-width: 920px) { .strip { grid-template-columns: 1fr; gap: 18px; } .strip .arrow { display: none; } }
+  .frame-col { display: flex; flex-direction: column; gap: 14px; }
+  .arrow { align-self: center; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); padding: 0 14px; margin-top: 120px; }
+  .step-cap { display: flex; align-items: baseline; gap: 10px; }
+  .step-cap .sc-n { font-family: var(--mono); font-size: 11px; font-weight: 500; color: #fff; background: var(--accent); width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; }
+  .step-cap .sc-t b { font-size: 14.5px; display: block; }
+  .step-cap .sc-t span { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* ——— device chromes ——— */
+  /* desktop browser (scenarimage A) */
+  .browser { border-radius: 13px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 18px 44px -20px rgba(33,28,23,.4); background: #fff; }
+  .browser-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: var(--mk-bar, #efe8da); border-bottom: 1px solid var(--rule); }
+  .browser-bar .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(0,0,0,.18); }
+  .browser-bar .url { margin-left: 8px; flex: 1; height: 17px; border-radius: 5px; background: rgba(0,0,0,.06); font-family: var(--mono); font-size: 9px; color: var(--ink-soft); display: flex; align-items: center; padding: 0 8px; }
+  .screen { padding: 14px; min-height: 250px; display: flex; flex-direction: column; gap: 11px; }
+
+  /* phone (scenarimage B) */
+  .phone { border-radius: 26px; padding: 9px; background: #11181f; box-shadow: 0 22px 50px -20px rgba(0,0,0,.5); max-width: 250px; margin: 0 auto; }
+  .phone-screen { border-radius: 19px; overflow: hidden; background: var(--mkB-bg, #eef6f5); min-height: 380px; position: relative; }
+  .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 70px; height: 5px; border-radius: 999px; background: rgba(0,0,0,.25); z-index: 5; }
+
+  /* ——— Scenarimage A theme (warm) ——— */
+  .sbA .mk-logo { font-family: var(--serif); font-weight: 600; font-size: 14px; }
+  .sbA .mk-row { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
+  .sbA .mk-row.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, #fff); box-shadow: 0 0 0 1px var(--accent); }
+  .sbA .mk-ico { width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); flex-shrink: 0; }
+  .sbA .mk-row .mk-tt { flex: 1; }
+  .sbA .mk-row b { font-size: 11.5px; display: block; }
+  .sbA .mk-row span { font-size: 9.5px; color: var(--ink-soft); }
+  .sbA .mk-price { font-family: var(--serif); font-weight: 600; font-size: 12px; }
+  .sbA .mk-h { font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
+  .sbA .mk-sub { font-size: 10px; color: var(--ink-soft); margin-top: -4px; }
+  .sbA .mk-btn { background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; padding: 9px; border-radius: 999px; text-align: center; margin-top: auto; }
+  .sbA .mk-days { display: flex; gap: 6px; }
+  .sbA .mk-day { flex: 1; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 0; text-align: center; }
+  .sbA .mk-day.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sbA .mk-day .d1 { font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+  .sbA .mk-day .d2 { font-family: var(--serif); font-size: 15px; font-weight: 600; line-height: 1; }
+  .sbA .mk-slots { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+  .sbA .mk-slot { border: 1px solid var(--rule); border-radius: 7px; padding: 7px 0; text-align: center; font-family: var(--mono); font-size: 10px; }
+  .sbA .mk-slot.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sbA .mk-check { width: 48px; height: 48px; border-radius: 50%; background: #2f7d5b; color: #fff; display: grid; place-items: center; margin: 18px auto 12px; }
+  .sbA .mk-confirm-h { font-family: var(--serif); font-size: 17px; font-weight: 600; text-align: center; }
+  .sbA .mk-card { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+  .sbA .mk-li { display: flex; justify-content: space-between; font-size: 10.5px; padding: 5px 0; border-bottom: 1px dashed var(--rule); }
+  .sbA .mk-li:last-child { border-bottom: 0; }
+  .sbA .mk-li b { font-weight: 600; }
+
+  /* ——— Scenarimage B theme (clinical mint/navy, Manrope, mobile) ——— */
+  .sbB { --tealink: #0f2e3d; --teal: #18a0a0; --teal-deep: #0e7c7c; --mint: #d7efec; }
+  .sbB .scene-intro h2 em, .sbB .snum, .sbB .step-cap .sc-n { color: var(--teal-deep); }
+  .sbB .step-cap .sc-n { background: var(--teal-deep); }
+  .sbB .pscreen { font-family: "Manrope", var(--sans); padding: 26px 15px 16px; display: flex; flex-direction: column; gap: 11px; min-height: 380px; color: var(--tealink); }
+  .sbB .tb-top { display: flex; align-items: center; justify-content: space-between; }
+  .sbB .tb-logo { font-family: "Manrope"; font-weight: 800; font-size: 14px; letter-spacing: -.02em; color: var(--teal-deep); }
+  .sbB .tb-logo span { color: var(--tealink); }
+  .sbB .tb-av { width: 26px; height: 26px; border-radius: 50%; background: var(--mint); }
+  .sbB .tb-h { font-family: "Manrope"; font-weight: 800; font-size: 19px; letter-spacing: -.03em; line-height: 1.1; }
+  .sbB .tb-sub { font-size: 11px; color: #5e7884; margin-top: -4px; }
+  .sbB .tb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sbB .tb-card { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 6px 16px -10px rgba(15,46,61,.4); }
+  .sbB .tb-card.tap { outline: 2px solid var(--teal); outline-offset: 1px; }
+  .sbB .tb-card .ci { width: 30px; height: 30px; border-radius: 9px; background: var(--mint); margin-bottom: 18px; }
+  .sbB .tb-card b { font-size: 11.5px; font-weight: 700; display: block; }
+  .sbB .tb-card span { font-size: 9.5px; color: #5e7884; }
+  .sbB .tb-pill { align-self: flex-start; font-family: "Manrope"; font-weight: 700; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-deep); background: var(--mint); padding: 5px 10px; border-radius: 999px; }
+  .sbB .tb-break { background: #fff; border-radius: 14px; padding: 6px 13px; box-shadow: 0 6px 16px -10px rgba(15,46,61,.4); }
+  .sbB .tb-li { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 8px 0; border-bottom: 1px solid #e7eeed; }
+  .sbB .tb-li:last-child { border-bottom: 0; }
+  .sbB .tb-li b { font-weight: 700; }
+  .sbB .tb-total { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 13px; background: var(--tealink); color: #fff; border-radius: 12px; }
+  .sbB .tb-total span { font-size: 11px; opacity: .85; }
+  .sbB .tb-total b { font-family: "Manrope"; font-weight: 800; font-size: 19px; }
+  .sbB .tb-note { font-size: 10px; color: #5e7884; line-height: 1.5; }
+  .sbB .tb-btn { background: var(--teal-deep); color: #fff; font-family: "Manrope"; font-weight: 700; font-size: 12px; text-align: center; padding: 12px; border-radius: 12px; margin-top: auto; }
+  .sbB .tb-est { background: linear-gradient(150deg, var(--teal), var(--teal-deep)); color: #fff; border-radius: 16px; padding: 16px; }
+  .sbB .tb-est .e1 { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 700; }
+  .sbB .tb-est .e2 { font-family: "Manrope"; font-weight: 800; font-size: 30px; letter-spacing: -.03em; margin: 4px 0; }
+  .sbB .tb-est .e3 { font-size: 11px; opacity: .9; }
+  .sbB .tb-ins { display: flex; align-items: center; gap: 9px; background: var(--mint); border-radius: 12px; padding: 11px 13px; font-size: 10.5px; }
+  .sbB .tb-ins .ii { width: 22px; height: 22px; border-radius: 7px; background: var(--teal-deep); flex-shrink: 0; }
+
+  /* differences callout */
+  .diffs { padding: clamp(40px,6vw,72px) 0; }
+  .diffs h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(24px,3vw,36px); letter-spacing: -.02em; margin: 0 0 8px; }
+  .diffs h2 em { font-style: italic; color: var(--accent); }
+  .diffs .lead { color: var(--ink-soft); margin: 0 0 30px; max-width: 60ch; }
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .diff-grid { grid-template-columns: 1fr; } }
+  .diff-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; }
+  .diff-card h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .diff-card table { width: 100%; border-collapse: collapse; }
+  .diff-card td { padding: 9px 0; font-size: 13.5px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .diff-card tr:last-child td { border-bottom: 0; }
+  .diff-card td:first-child { font-weight: 600; width: 38%; padding-right: 14px; }
+  .diff-card td:last-child { color: var(--ink-soft); }
+
+  footer.pfoot { border-top: 1px solid var(--rule); padding: 26px 0 40px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.pfoot a { color: var(--accent); text-decoration: none; }
+
+  @media print {
+    body { background: #fff; }
+    .scene, .strip { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="phead">
+  <div class="wrap">
+    <a class="back" href="design-1.html">← Étude de cas · Clinique Vermillon</a>
+    <div class="kick">Devoir 2 · Conception centrée usager</div>
+    <h1>Deux <em>scénarimages</em>, deux personnalités.</h1>
+    <p>
+      Avant le prototype final, j'ai exploré deux directions visuelles distinctes — une chaleureuse et
+      éditoriale, l'autre clinique et mobile — chacune au service d'un personnage et de son objectif.
+      Le prototype haute-fidélité combine ensuite le meilleur des deux.
+    </p>
+    <div class="meta-line">
+      <span>Concepteur · <b>Jad Kebal</b></span>
+      <span>Service · <b>Clinique dentaire</b></span>
+      <span>Cours · <b>SEG3525</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ——————————— SCÉNARIMAGE A ——————————— -->
+<section class="scene sbA">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="persona">
+        <div class="ptop">
+          <div class="avatar" style="background: linear-gradient(150deg,#b3461e,#d98a5f);">L</div>
+          <div><h3>Lucie Tremblay</h3><div class="ptag">Personnage 1</div></div>
+        </div>
+        <dl>
+          <div class="prow"><dt>Profil</dt><dd>34 ans, enseignante, deux enfants. Organisée, peu de temps libre.</dd></div>
+          <div class="prow"><dt>Techno</dt><dd>À l'aise — réserve tout en ligne, sur mobile comme sur ordi.</dd></div>
+          <div class="prow"><dt>Domaine</dt><dd>Patiente régulière, connaît les soins de routine.</dd></div>
+        </dl>
+        <div class="goal"><b>Objectif</b>Prendre rendez-vous pour un examen et nettoyage, le plus vite possible.</div>
+      </div>
+      <div class="scene-intro">
+        <div class="snum">Scénarimage A — Direction « chaleureuse »</div>
+        <h2>Réserver un <em>nettoyage</em> en trois écrans.</h2>
+        <p>Une direction éditoriale et rassurante : crème chaud, terracotta, typographie serif. L'efficacité prime — Lucie veut aller droit au but.</p>
+        <span class="theme-chip">Thème <span class="sw"><i style="background:#f3ede2"></i><i style="background:#b3461e"></i><i style="background:#211c17"></i></span> Serif éditorial · desktop</span>
+      </div>
+    </div>
+
+    <div class="strip">
+      <!-- frame 1 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">1</span><span class="sc-t"><b>Choisir le service</b><span>Lucie repère « Examen et nettoyage »</span></span></div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">cliniquevermillon.ca/rendez-vous</span></div>
+          <div class="screen">
+            <div class="mk-logo">Clinique Vermillon</div>
+            <div class="mk-h" style="margin-top:2px;">Quel soin vous amène&nbsp;?</div>
+            <div class="mk-row sel"><span class="mk-ico"></span><span class="mk-tt"><b>Examen et nettoyage</b><span>45 min · routine</span></span><span class="mk-price">120 $</span></div>
+            <div class="mk-row"><span class="mk-ico"></span><span class="mk-tt"><b>Blanchiment</b><span>60 min</span></span><span class="mk-price">350 $</span></div>
+            <div class="mk-row"><span class="mk-ico"></span><span class="mk-tt"><b>Obturation</b><span>30 min</span></span><span class="mk-price">180 $</span></div>
+            <div class="mk-btn">Continuer →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- frame 2 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">2</span><span class="sc-t"><b>Choisir date &amp; heure</b><span>Un créneau qui lui convient</span></span></div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">cliniquevermillon.ca/rendez-vous</span></div>
+          <div class="screen">
+            <div class="mk-h">Choisissez un moment</div>
+            <div class="mk-sub">Prochaines disponibilités</div>
+            <div class="mk-days" style="margin-top:4px;">
+              <div class="mk-day"><div class="d1">Lun</div><div class="d2">26</div></div>
+              <div class="mk-day sel"><div class="d1">Mar</div><div class="d2">27</div></div>
+              <div class="mk-day"><div class="d1">Mer</div><div class="d2">28</div></div>
+              <div class="mk-day"><div class="d1">Jeu</div><div class="d2">29</div></div>
+            </div>
+            <div class="mk-sub" style="margin-top:8px;">Heures · mardi 27 mai</div>
+            <div class="mk-slots">
+              <div class="mk-slot">9:00</div><div class="mk-slot sel">10:00</div><div class="mk-slot">11:00</div>
+              <div class="mk-slot">13:30</div><div class="mk-slot">14:00</div><div class="mk-slot">15:00</div>
+            </div>
+            <div class="mk-btn">Continuer →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- frame 3 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">3</span><span class="sc-t"><b>Confirmation</b><span>C'est réglé, avec un rappel</span></span></div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">cliniquevermillon.ca/confirme</span></div>
+          <div class="screen">
+            <div class="mk-check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+            <div class="mk-confirm-h">C'est confirmé&nbsp;!</div>
+            <div class="mk-sub" style="text-align:center;">Courriel envoyé · N° VRM-4821</div>
+            <div class="mk-card">
+              <div class="mk-li"><span>Service</span><b>Examen + nettoyage</b></div>
+              <div class="mk-li"><span>Avec</span><b>Dre Lemaire</b></div>
+              <div class="mk-li"><span>Quand</span><b>Mar 27 mai · 10:00</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————— SCÉNARIMAGE B ——————————— -->
+<section class="scene sbB">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="persona">
+        <div class="ptop">
+          <div class="avatar" style="background: linear-gradient(150deg,#18a0a0,#0e7c7c);">M</div>
+          <div><h3>Marc Béland</h3><div class="ptag">Personnage 2</div></div>
+        </div>
+        <dl>
+          <div class="prow"><dt>Profil</dt><dd>52 ans, prudent, soucieux du budget. Déteste les mauvaises surprises.</dd></div>
+          <div class="prow"><dt>Techno</dt><dd>Modéré — utilise surtout son téléphone, lit avant d'agir.</dd></div>
+          <div class="prow"><dt>Domaine</dt><dd>Peu familier des termes dentaires, anxieux face aux soins.</dd></div>
+        </dl>
+        <div class="goal"><b>Objectif</b>Comprendre ce qu'est un traitement de canal et combien ça coûte, avant de s'engager.</div>
+      </div>
+      <div class="scene-intro">
+        <div class="snum">Scénarimage B — Direction « clinique »</div>
+        <h2>Comprendre le <em>coût</em> avant de réserver.</h2>
+        <p>Une direction nette et moderne : menthe et bleu profond, sans-serif géométrique, format mobile en cartes. L'information et la transparence priment — Marc veut être rassuré.</p>
+        <span class="theme-chip">Thème <span class="sw"><i style="background:#eef6f5"></i><i style="background:#18a0a0"></i><i style="background:#0f2e3d"></i></span> Sans géométrique · mobile</span>
+      </div>
+    </div>
+
+    <div class="strip">
+      <!-- frame 1 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">1</span><span class="sc-t"><b>Parcourir les services</b><span>Marc cherche « traitement de canal »</span></span></div>
+        <div class="phone">
+          <div class="phone-screen"><div class="notch"></div>
+            <div class="pscreen">
+              <div class="tb-top"><div class="tb-logo">Vermillon<span>·</span></div><div class="tb-av"></div></div>
+              <div class="tb-h">Nos soins</div>
+              <div class="tb-sub">Tarifs clairs, expliqués</div>
+              <div class="tb-grid">
+                <div class="tb-card tap"><div class="ci"></div><b>Traitement de canal</b><span>dès 800 $</span></div>
+                <div class="tb-card"><div class="ci"></div><b>Couronne</b><span>dès 1 100 $</span></div>
+                <div class="tb-card"><div class="ci"></div><b>Examen</b><span>120 $</span></div>
+                <div class="tb-card"><div class="ci"></div><b>Obturation</b><span>dès 180 $</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- frame 2 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">2</span><span class="sc-t"><b>Décomposition du coût</b><span>Chaque étape, son prix</span></span></div>
+        <div class="phone">
+          <div class="phone-screen"><div class="notch"></div>
+            <div class="pscreen">
+              <div class="tb-pill">Traitement de canal</div>
+              <div class="tb-h" style="margin-top:2px;">Ce que ça coûte</div>
+              <div class="tb-break">
+                <div class="tb-li"><span>Consultation + radio</span><b>90 $</b></div>
+                <div class="tb-li"><span>Traitement (1 racine)</span><b>710 $</b></div>
+                <div class="tb-li"><span>Couronne (souvent)</span><b>+ 1 100 $</b></div>
+              </div>
+              <div class="tb-total"><span>Total estimé</span><b>dès 800 $</b></div>
+              <div class="tb-note">Le nombre de racines fait varier le prix. La plupart des assurances couvrent 50–80 %.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- frame 3 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">3</span><span class="sc-t"><b>Estimation rassurante</b><span>Marc se sent prêt à réserver</span></span></div>
+        <div class="phone">
+          <div class="phone-screen"><div class="notch"></div>
+            <div class="pscreen">
+              <div class="tb-h">Votre estimation</div>
+              <div class="tb-est">
+                <div class="e1">Avec assurance (70 %)</div>
+                <div class="e2">≈ 240 $</div>
+                <div class="e3">Sur 800 $ · reste à votre charge</div>
+              </div>
+              <div class="tb-ins"><span class="ii"></span><span>Estimation écrite remise avant tout traitement. Aucune surprise.</span></div>
+              <div class="tb-note">Vous pourrez ajuster selon votre régime exact lors de la consultation.</div>
+              <div class="tb-btn">Prendre rendez-vous →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——————————— DIFFÉRENCES + LIEN AU PROTO ——————————— -->
+<section class="diffs">
+  <div class="wrap">
+    <h2>Pourquoi deux directions <em>aussi différentes</em>&nbsp;?</h2>
+    <p class="lead">Générer des alternatives contrastées permet de comparer, de recueillir des avis, puis de combiner les forces de chacune dans le prototype final.</p>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <h4>Ce qui les oppose</h4>
+        <table><tbody>
+          <tr><td>Palette</td><td>A : crème + terracotta (chaleureux) · B : menthe + bleu profond (clinique)</td></tr>
+          <tr><td>Typographie</td><td>A : serif éditorial (Fraunces) · B : sans géométrique (Manrope)</td></tr>
+          <tr><td>Format</td><td>A : bureau, pleine largeur · B : mobile, cartes empilées</td></tr>
+          <tr><td>Intention</td><td>A : efficacité de réservation · B : pédagogie et transparence</td></tr>
+        </tbody></table>
+      </div>
+      <div class="diff-card">
+        <h4>Ce que le prototype final retient</h4>
+        <table><tbody>
+          <tr><td>De A</td><td>L'identité chaleureuse crème/terracotta et le serif, plus humains pour une clinique.</td></tr>
+          <tr><td>De B</td><td>La décomposition transparente des coûts et le ton pédagogique rassurant.</td></tr>
+          <tr><td>Fusion</td><td>Un site unique : réservation rapide (objectif de Lucie) + détails de prix dépliables (objectif de Marc).</td></tr>
+          <tr><td>Résultat</td><td><a href="clinique/index.html" style="color:var(--accent);font-weight:600;text-decoration:none;">Voir le prototype haute-fidélité →</a></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pfoot">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;width:100%;">
+    <span>Conçu par Jad Kebal · SEG3525</span>
+    <span><a href="clinique/index.html">Prototype →</a> · <a href="index.html">Portfolio →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
