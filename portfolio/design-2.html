@@ -135,6 +135,53 @@
     font-family: var(--mono);
   }
 
+  .cta-row {
+    margin-top: clamp(32px, 4vw, 52px);
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .cta-primary, .cta-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    transition: transform .15s, filter .15s, background .15s, color .15s;
+  }
+  .cta-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 22px -10px var(--accent); }
+  .cta-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .cta-secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .cta-secondary:hover { box-shadow: inset 0 0 0 1.5px var(--ink); transform: translateY(-2px); }
+
+  .stage-live {
+    margin-top: clamp(28px, 4vw, 44px);
+    display: block; position: relative;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--rule);
+    background: linear-gradient(160deg, var(--bg-2), color-mix(in srgb, var(--accent) 12%, var(--bg)));
+    box-shadow: 0 24px 60px -28px rgba(0,0,0,.4);
+    text-decoration: none; color: inherit;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .stage-live:hover { transform: translateY(-3px); box-shadow: 0 32px 70px -28px rgba(0,0,0,.45); }
+  .stage-badge {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    background: var(--accent); color: #fff; padding: 7px 12px; border-radius: 999px;
+  }
+  .stage-frame { display: block; padding: clamp(18px, 3vw, 30px); }
+  .sf-bar { display: flex; align-items: center; gap: 7px; padding: 9px 13px; background: #fbf8f2; border: 1px solid var(--rule); border-radius: 11px 11px 0 0; }
+  .sf-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(0,0,0,.16); }
+  .sf-bar em { margin-left: 10px; font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--ink-soft); }
+  .sf-body { background: #fbf8f2; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 11px 11px; padding: clamp(20px, 3.5vw, 36px); }
+  .sf-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+  .sf-title { font-family: var(--serif); font-size: clamp(22px, 3.4vw, 34px); color: var(--ink); }
+  .sf-title b { font-style: italic; color: var(--accent); font-weight: 400; }
+  .sf-pill { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 6px 11px; border-radius: 999px; }
+  .sf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  @media (max-width: 560px) { .sf-grid { grid-template-columns: repeat(4, 1fr); } }
+  .sf-c { aspect-ratio: 3/4; border-radius: 9px; display: grid; place-items: center; font-size: 18px; }
+  .sf-c.back { background: linear-gradient(155deg, var(--accent), #6e2a10); color: rgba(255,255,255,.85); font-family: var(--serif); }
+  .sf-c.up { background: #fff; border: 1.5px solid var(--rule); color: var(--accent); }
+  .sf-c.match { background: color-mix(in srgb, #2f7d5b 12%, #fff); border: 1.5px solid #2f7d5b; color: #2f7d5b; }
+
   .stage {
     margin-top: clamp(40px, 5vw, 72px);
     aspect-ratio: 16 / 9;
@@ -251,15 +298,34 @@
     </div>
   </div>
 
-  <div class="stage" aria-hidden="true">
-    <span class="stage-label" data-cs-stage>Maquette à venir</span>
+  <div class="cta-row">
+    <a class="cta-primary" href="jeu/index.html">Jouer au prototype →</a>
+    <a class="cta-secondary" href="storyboards-jeu.html">Voir les 2 scénarimages →</a>
   </div>
+
+  <a class="stage-live" href="jeu/index.html" aria-label="Jouer au prototype">
+    <span class="stage-badge">Jeu en ligne</span>
+    <span class="stage-frame">
+      <span class="sf-bar"><i></i><i></i><i></i><em>portfolio /jeu</em></span>
+      <span class="sf-body">
+        <span class="sf-head">
+          <span class="sf-title">Trouvez les <b>paires</b></span>
+          <span class="sf-pill">Avancé · Sym.</span>
+        </span>
+        <span class="sf-grid">
+          <span class="sf-c match">♥</span><span class="sf-c back">?</span><span class="sf-c up">★</span><span class="sf-c back">?</span><span class="sf-c match">♪</span>
+          <span class="sf-c back">?</span><span class="sf-c up">★</span><span class="sf-c back">?</span><span class="sf-c match">♥</span><span class="sf-c back">?</span>
+          <span class="sf-c back">?</span><span class="sf-c match">♪</span><span class="sf-c back">?</span><span class="sf-c back">?</span><span class="sf-c match">⚑</span>
+        </span>
+      </span>
+    </span>
+  </a>
 
   <div class="meta-row">
     <div class="pair"><span>Catégorie</span><b data-cs-cat>—</b></div>
-    <div class="pair"><span>Cours</span><b>SEG3525</b></div>
-    <div class="pair"><span>Livraison prévue</span><b data-cs-when>—</b></div>
-    <div class="pair"><span>Statut</span><b style="color: var(--accent)">À venir</b></div>
+    <div class="pair"><span>Cours</span><b>SEG3525 · Devoir 3</b></div>
+    <div class="pair"><span>Réalisation</span><b>React · HTML · CSS</b></div>
+    <div class="pair"><span>Statut</span><b style="color: var(--accent)">En ligne</b></div>
   </div>
 
   <a class="back" href="index.html">← Retour au portfolio</a>
@@ -267,7 +333,7 @@
 
 <footer>© 2026 — Portfolio SEG3525</footer>
 
-<script>window.__case = {"idx":2,"total":4,"kicker":"À venir · Devoir 3 · Jeu de mémoire","title":"Pairs — Jeu de","titleAccent":"mémoire","lede":"Un petit jeu de cartes à associer, conçu pour être agréable à l’œil et satisfaisant à jouer. Une étude de l’animation, du retour visuel, et du rythme d’un jeu de salon numérique.","intent":"Explorer comment de petits détails — un retournement de carte, un son discret, une animation de victoire — transforment une mécanique simple en expérience mémorable.","explore":["Animations de retournement et de correspondance","États : début, en jeu, victoire, recommencer","Niveaux de difficulté et accessibilité","Identité visuelle des cartes (motif vs. illustration)"],"cat":"Jeu interactif","when":"Été 2026","stageLabel":"Maquette · Plateau de jeu + écran de fin"};</script>
+<script>window.__case = {"idx":2,"total":4,"kicker":"En ligne · Devoir 3 · Jeu de mémoire","title":"Paires — jeu de","titleAccent":"mémoire","lede":"Un petit jeu de cartes à associer, conçu pour être agréable à l’œil et satisfaisant à jouer. Une étude de l’animation, du retour visuel, et du rythme d’un jeu de salon numérique.","intent":"Concevoir un jeu d’appariement qui teste la mémoire tout en restant agréable et accessible. Deux personnages le guident : Élodie (compétitive, mode Défi chronométré) et Roger (senior, mode Détente sans pression).","explore":["3 niveaux (6/8/10 paires) + 3 thèmes de cartes","Modes Détente (sans chrono) et Défi (chronométré)","Principes de Gestalt : similarité, proximité, fermeture","Records sauvegardés, retournement et rétroaction animés"],"cat":"Jeu interactif","when":"Été 2026","stageLabel":"Prototype jouable"};</script>
 <script>
   // Each page sets a small JSON object before this script via inline <script>
   // window.__case = { idx, total, kicker, title, titleAccent, lede, intent, explore[], cat, when }
@@ -284,9 +350,10 @@
     $('[data-cs-intent]').textContent = d.intent;
     const ul = $('[data-cs-explore]');
     ul.innerHTML = d.explore.map(x => `<li>${x}</li>`).join('');
-    $('[data-cs-cat]').textContent = d.cat;
-    $('[data-cs-when]').textContent = d.when;
-    $('[data-cs-stage]').textContent = d.stageLabel || 'Maquette à venir';
+    const setText = (s, v) => { const el = $(s); if (el) el.textContent = v; };
+    setText('[data-cs-cat]', d.cat);
+    setText('[data-cs-when]', d.when);
+    setText('[data-cs-stage]', d.stageLabel || 'Maquette à venir');
   })();
 </script>
 </body>

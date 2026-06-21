@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scénarimages — Paires (jeu de mémoire)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3ede2; --ink: #211c17; --ink-soft: #5c554c; --rule: #ddd3c1;
+    --accent: #b3461e; --surface: #fbf8f2;
+    --serif: "Fraunces", Georgia, serif; --sans: "DM Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace; --pad: clamp(20px, 4vw, 56px);
+  }
+  * , *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--pad); }
+
+  .phead { padding: clamp(36px,6vw,72px) 0 clamp(24px,4vw,44px); border-bottom: 1px solid var(--rule); }
+  .phead .back { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; margin-bottom: 26px; }
+  .phead .back:hover { color: var(--accent); }
+  .phead .kick { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .phead h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px,6vw,68px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 18px; }
+  .phead h1 em { font-style: italic; color: var(--accent); }
+  .phead p { font-size: clamp(16px,1.6vw,19px); color: var(--ink-soft); max-width: 62ch; margin: 0; text-wrap: pretty; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 26px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .meta-line b { color: var(--ink); font-weight: 500; }
+
+  .scene { padding: clamp(40px,6vw,80px) 0; border-bottom: 1px solid var(--rule); }
+  .scene-head { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: end; margin-bottom: 40px; }
+  @media (max-width: 860px) { .scene-head { grid-template-columns: 1fr; gap: 20px; } }
+  .persona { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px -16px rgba(33,28,23,.3); }
+  .persona .ptop { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+  .persona .avatar { width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 22px; font-weight: 600; color: #fff; }
+  .persona .ptop > div:last-child { min-width: 0; }
+  .persona h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0; line-height: 1.05; white-space: nowrap; }
+  .persona .ptag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 5px; }
+  .persona dl { margin: 0; display: grid; gap: 9px; }
+  .persona .prow { display: grid; grid-template-columns: 88px 1fr; gap: 10px; font-size: 12.5px; padding-top: 9px; border-top: 1px dashed var(--rule); }
+  .persona .prow dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); padding-top: 2px; }
+  .persona .prow dd { margin: 0; }
+  .persona .goal { margin-top: 14px; padding: 12px 13px; border-radius: 11px; background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: 13px; }
+  .persona .goal b { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+
+  .scene-intro .snum { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .scene-intro h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px,3.4vw,40px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 12px; }
+  .scene-intro h2 em { font-style: italic; color: var(--accent); }
+  .scene-intro p { font-size: 15.5px; color: var(--ink-soft); margin: 0; max-width: 54ch; }
+  .theme-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; }
+  .theme-chip .sw { display: flex; gap: 3px; }
+  .theme-chip .sw i { width: 11px; height: 11px; border-radius: 3px; }
+
+  .strip { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0; align-items: start; }
+  @media (max-width: 980px) { .strip { grid-template-columns: 1fr; gap: 22px; } .strip .arrow { display: none; } }
+  .frame-col { display: flex; flex-direction: column; gap: 14px; }
+  .arrow { align-self: center; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); padding: 0 12px; margin-top: 130px; }
+  .step-cap { display: flex; align-items: baseline; gap: 10px; min-height: 44px; }
+  .step-cap .sc-n { font-family: var(--mono); font-size: 11px; font-weight: 500; color: #fff; background: var(--accent); width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; }
+  .step-cap .sc-t b { font-size: 14.5px; display: block; }
+  .step-cap .sc-t span { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* ———————— Scénarimage A — ARCADE (dark, Élodie) ———————— */
+  .arcade { --aBg:#15122b; --aBg2:#1f1b3d; --aLine:#322c5e; --aLime:#c2f24f; --aCyan:#46e6d0; --aPink:#ff5d9e; --aText:#efeaff; --aMut:#9b94c9; }
+  .ascreen { background: var(--aBg); border-radius: 18px; padding: 16px; box-shadow: 0 22px 50px -22px rgba(0,0,0,.6); border: 1px solid var(--aLine); font-family: "Space Grotesk", var(--sans); color: var(--aText); min-height: 330px; display: flex; flex-direction: column; gap: 12px; }
+  .a-top { display: flex; align-items: center; justify-content: space-between; }
+  .a-logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 14px; letter-spacing: .02em; color: var(--aLime); }
+  .a-logo span { color: var(--aText); }
+  .a-pill { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--aBg); background: var(--aCyan); padding: 4px 9px; border-radius: 999px; font-weight: 700; }
+  .a-h { font-family: "Space Grotesk"; font-weight: 700; font-size: 20px; letter-spacing: -.02em; line-height: 1.05; }
+  .a-h em { font-style: normal; color: var(--aLime); }
+  .a-sub { font-size: 10.5px; color: var(--aMut); margin-top: -6px; }
+  .a-levels { display: flex; gap: 7px; }
+  .a-lv { flex: 1; border: 1.5px solid var(--aLine); border-radius: 11px; padding: 9px 6px; text-align: center; background: var(--aBg2); }
+  .a-lv.sel { border-color: var(--aLime); background: color-mix(in srgb, var(--aLime) 14%, var(--aBg2)); box-shadow: 0 0 0 1px var(--aLime); }
+  .a-lv b { font-size: 11px; display: block; }
+  .a-lv span { font-family: var(--mono); font-size: 8px; color: var(--aMut); }
+  .a-themes { display: flex; gap: 6px; }
+  .a-th { flex: 1; border: 1.5px solid var(--aLine); border-radius: 9px; padding: 7px; text-align: center; font-size: 9px; font-family: var(--mono); color: var(--aMut); background: var(--aBg2); }
+  .a-th.sel { border-color: var(--aCyan); color: var(--aCyan); }
+  .a-cta { margin-top: auto; background: var(--aLime); color: var(--aBg); font-weight: 700; font-size: 12px; text-align: center; padding: 11px; border-radius: 11px; }
+  /* arcade hud */
+  .a-hud { display: flex; gap: 6px; }
+  .a-stat { flex: 1; background: var(--aBg2); border: 1px solid var(--aLine); border-radius: 9px; padding: 7px 8px; text-align: center; }
+  .a-stat b { font-family: "Space Grotesk"; font-weight: 700; font-size: 16px; display: block; color: var(--aLime); font-variant-numeric: tabular-nums; }
+  .a-stat.t b { color: var(--aPink); }
+  .a-stat span { font-family: var(--mono); font-size: 7.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--aMut); }
+  .a-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .a-card { aspect-ratio: 3/4; border-radius: 8px; background: linear-gradient(150deg,#2c2658,#221d45); border: 1px solid var(--aLine); display: grid; place-items: center; color: var(--aMut); font-weight: 700; font-size: 13px; }
+  .a-card.up { background: var(--aBg); border-color: var(--aCyan); color: var(--aCyan); }
+  .a-card.match { background: color-mix(in srgb, var(--aLime) 18%, var(--aBg)); border-color: var(--aLime); color: var(--aLime); }
+  .a-toast { display: inline-flex; align-items: center; gap: 6px; align-self: center; background: color-mix(in srgb, var(--aLime) 16%, var(--aBg2)); color: var(--aLime); font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+  /* arcade end */
+  .a-end { text-align: center; display: flex; flex-direction: column; gap: 10px; justify-content: center; flex: 1; }
+  .a-medal { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto; background: linear-gradient(150deg,var(--aLime),var(--aCyan)); display: grid; place-items: center; color: var(--aBg); }
+  .a-end h4 { font-family: "Space Grotesk"; font-weight: 700; font-size: 19px; margin: 0; }
+  .a-end .rec { font-family: var(--mono); font-size: 10px; color: var(--aPink); font-weight: 700; letter-spacing: .06em; }
+  .a-score { display: flex; gap: 7px; justify-content: center; }
+  .a-score .sc { background: var(--aBg2); border: 1px solid var(--aLine); border-radius: 9px; padding: 8px 12px; }
+  .a-score .sc b { display: block; font-family: "Space Grotesk"; font-weight: 700; font-size: 16px; color: var(--aLime); }
+  .a-score .sc span { font-family: var(--mono); font-size: 7.5px; text-transform: uppercase; color: var(--aMut); }
+  .arcade .arrow { color: #7a70c0; }
+  .arcade .snum, .arcade .scene-intro h2 em { color: #6c45c9; }
+  .arcade .step-cap .sc-n { background: #6c45c9; }
+
+  /* ———————— Scénarimage B — CALME (light, Roger) ———————— */
+  .calme { --cBg:#f0f4ec; --cCard:#fff; --cLine:#d9e2d2; --cSage:#5b8a5a; --cSage2:#3f6b46; --cWarm:#e8a04b; --cText:#26312a; --cMut:#6a7a6c; }
+  .cscreen { background: var(--cBg); border-radius: 20px; padding: 20px; box-shadow: 0 18px 44px -20px rgba(40,60,40,.28); border: 1px solid var(--cLine); font-family: "Nunito", var(--sans); color: var(--cText); min-height: 330px; display: flex; flex-direction: column; gap: 14px; }
+  .c-top { display: flex; align-items: center; justify-content: space-between; }
+  .c-logo { font-family: "Nunito"; font-weight: 800; font-size: 15px; color: var(--cSage2); }
+  .c-av { width: 28px; height: 28px; border-radius: 50%; background: var(--cWarm); }
+  .c-h { font-family: "Nunito"; font-weight: 800; font-size: 21px; line-height: 1.1; letter-spacing: -.01em; }
+  .c-sub { font-size: 12px; color: var(--cMut); margin-top: -8px; }
+  .c-levels { display: flex; flex-direction: column; gap: 8px; }
+  .c-lv { border: 2px solid var(--cLine); border-radius: 13px; padding: 12px 14px; background: var(--cCard); display: flex; align-items: center; justify-content: space-between; }
+  .c-lv.sel { border-color: var(--cSage); background: color-mix(in srgb, var(--cSage) 8%, var(--cCard)); }
+  .c-lv b { font-size: 15px; font-weight: 800; }
+  .c-lv span { font-size: 11px; color: var(--cMut); }
+  .c-lv .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--cLine); }
+  .c-lv.sel .dot { border-color: var(--cSage); background: var(--cSage); box-shadow: inset 0 0 0 3px var(--cCard); }
+  .c-themes { display: flex; gap: 8px; }
+  .c-th { flex: 1; border: 2px solid var(--cLine); border-radius: 11px; padding: 9px; text-align: center; font-size: 11px; font-weight: 700; color: var(--cMut); background: var(--cCard); }
+  .c-th.sel { border-color: var(--cWarm); color: var(--cSage2); }
+  .c-cta { margin-top: auto; background: var(--cSage2); color: #fff; font-weight: 800; font-size: 15px; text-align: center; padding: 14px; border-radius: 14px; }
+  /* calme hud + board */
+  .c-statbar { display: flex; align-items: center; justify-content: space-between; background: var(--cCard); border: 2px solid var(--cLine); border-radius: 13px; padding: 10px 16px; }
+  .c-statbar .cs b { font-family: "Nunito"; font-weight: 800; font-size: 19px; }
+  .c-statbar .cs span { font-size: 10px; color: var(--cMut); text-transform: uppercase; letter-spacing: .04em; }
+  .c-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .c-card { aspect-ratio: 1/1; border-radius: 14px; background: var(--cSage2); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 22px; box-shadow: 0 6px 14px -8px rgba(40,60,40,.4); }
+  .c-card.up { background: var(--cCard); border: 2px solid var(--cWarm); color: var(--cWarm); }
+  .c-card.match { background: color-mix(in srgb, var(--cSage) 18%, var(--cCard)); border: 2px solid var(--cSage); color: var(--cSage2); }
+  .c-toast { background: color-mix(in srgb, var(--cSage) 14%, var(--cCard)); color: var(--cSage2); font-weight: 800; font-size: 13px; text-align: center; padding: 10px; border-radius: 12px; }
+  .c-end { text-align: center; display: flex; flex-direction: column; gap: 12px; justify-content: center; flex: 1; }
+  .c-medal { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto; background: linear-gradient(150deg,var(--cWarm),#cf7e2a); display: grid; place-items: center; color: #fff; }
+  .c-end h4 { font-family: "Nunito"; font-weight: 800; font-size: 22px; margin: 0; }
+  .c-end p { font-size: 13px; color: var(--cMut); margin: 0; }
+  .c-end .big { background: var(--cCard); border: 2px solid var(--cLine); border-radius: 14px; padding: 14px; }
+  .c-end .big b { font-family: "Nunito"; font-weight: 800; font-size: 30px; color: var(--cSage2); display: block; }
+  .c-end .big span { font-size: 11px; color: var(--cMut); text-transform: uppercase; letter-spacing: .04em; }
+  .calme .snum, .calme .scene-intro h2 em { color: var(--cSage2); }
+  .calme .step-cap .sc-n { background: var(--cSage2); }
+  .calme .arrow { color: #8aa888; }
+
+  .diffs { padding: clamp(40px,6vw,72px) 0; }
+  .diffs h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(24px,3vw,36px); letter-spacing: -.02em; margin: 0 0 8px; }
+  .diffs h2 em { font-style: italic; color: var(--accent); }
+  .diffs .lead { color: var(--ink-soft); margin: 0 0 30px; max-width: 62ch; }
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .diff-grid { grid-template-columns: 1fr; } }
+  .diff-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; }
+  .diff-card h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .diff-card table { width: 100%; border-collapse: collapse; }
+  .diff-card td { padding: 9px 0; font-size: 13.5px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .diff-card tr:last-child td { border-bottom: 0; }
+  .diff-card td:first-child { font-weight: 600; width: 34%; padding-right: 14px; }
+  .diff-card td:last-child { color: var(--ink-soft); }
+  .gestalt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .gestalt .gp { font-size: 12px; padding: 7px 13px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--accent); font-weight: 600; }
+
+  footer.pfoot { border-top: 1px solid var(--rule); padding: 26px 0 40px; }
+  footer.pfoot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  footer.pfoot a { color: var(--accent); text-decoration: none; }
+
+  @media print { body { background: #fff; } .scene, .strip { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="phead">
+  <div class="wrap">
+    <a class="back" href="design-2.html">← Étude de cas · Paires</a>
+    <div class="kick">Devoir 3 · Cognition, attention & Gestalt</div>
+    <h1>Deux <em>scénarimages</em> pour un jeu de mémoire.</h1>
+    <p>
+      Avant le prototype final, j'ai exploré deux directions opposées du jeu « Paires » — une arcade,
+      nerveuse et chronométrée pour une joueuse compétitive ; l'autre calme, spacieuse et encourageante
+      pour un joueur senior. Chacune sert un personnage et son objectif.
+    </p>
+    <div class="meta-line">
+      <span>Concepteur · <b>Jad Kebal</b></span>
+      <span>Jeu · <b>Paires (appariement)</b></span>
+      <span>Cours · <b>SEG3525</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ———————————— SCÉNARIMAGE A — ÉLODIE / ARCADE ———————————— -->
+<section class="scene arcade">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="persona">
+        <div class="ptop">
+          <div class="avatar" style="background: linear-gradient(150deg,#6c45c9,#46e6d0);">É</div>
+          <div><h3>Élodie Nguyen</h3><div class="ptag">Personnage 1</div></div>
+        </div>
+        <dl>
+          <div class="prow"><dt>Traits</dt><dd>21 ans, compétitive, impatiente, aime les défis chronométrés.</dd></div>
+          <div class="prow"><dt>Techno</dt><dd>Très à l'aise — gameuse, joue sur mobile entre deux cours.</dd></div>
+          <div class="prow"><dt>Domaine</dt><dd>Habituée aux jeux de mémoire, cherche à se dépasser.</dd></div>
+        </dl>
+        <div class="goal"><b>But</b>Battre son record de temps au niveau avancé, en mode Défi.</div>
+      </div>
+      <div class="scene-intro">
+        <div class="snum">Scénarimage A — Direction « arcade »</div>
+        <h2>Vite, vite — <em>battre le chrono</em>.</h2>
+        <p>Direction sombre et énergique : violet profond, accents lime et cyan, typographie géométrique. Grille dense, chrono omniprésent, rétroaction nerveuse. Tout pousse à la vitesse.</p>
+        <span class="theme-chip">Thème <span class="sw"><i style="background:#15122b"></i><i style="background:#c2f24f"></i><i style="background:#46e6d0"></i></span> Géométrique · sombre · dense</span>
+      </div>
+    </div>
+
+    <div class="strip">
+      <!-- A1 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">1</span><span class="sc-t"><b>Régler le défi</b><span>Niveau + thème + mode</span></span></div>
+        <div class="ascreen">
+          <div class="a-top"><div class="a-logo">PAIRES<span>//</span></div><div class="a-pill">Défi</div></div>
+          <div class="a-h">Configure ta <em>partie</em></div>
+          <div class="a-sub">Choisis ton niveau</div>
+          <div class="a-levels">
+            <div class="a-lv"><b>Débutant</b><span>6 paires</span></div>
+            <div class="a-lv"><b>Inter.</b><span>8 paires</span></div>
+            <div class="a-lv sel"><b>Avancé</b><span>10 paires</span></div>
+          </div>
+          <div class="a-sub">Thème des cartes</div>
+          <div class="a-themes"><div class="a-th sel">Symboles</div><div class="a-th">Nature</div><div class="a-th">Formes</div></div>
+          <div class="a-cta">▶ Lancer le défi</div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- A2 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">2</span><span class="sc-t"><b>Jeu en cours</b><span>Chrono qui tourne + paire trouvée</span></span></div>
+        <div class="ascreen">
+          <div class="a-hud">
+            <div class="a-stat"><b>3/10</b><span>Paires</span></div>
+            <div class="a-stat"><b>9</b><span>Coups</span></div>
+            <div class="a-stat t"><b>0:24</b><span>Temps</span></div>
+          </div>
+          <div class="a-grid">
+            <div class="a-card match">♥</div><div class="a-card">?</div><div class="a-card up">★</div><div class="a-card">?</div><div class="a-card match">♪</div>
+            <div class="a-card">?</div><div class="a-card up">★</div><div class="a-card">?</div><div class="a-card match">♥</div><div class="a-card">?</div>
+            <div class="a-card">?</div><div class="a-card match">♪</div><div class="a-card">?</div><div class="a-card">?</div><div class="a-card">?</div>
+            <div class="a-card">?</div><div class="a-card">?</div><div class="a-card match">⚑</div><div class="a-card">?</div><div class="a-card match">⚑</div>
+          </div>
+          <div class="a-toast">✓ Paire ! +1 — continue</div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- A3 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">3</span><span class="sc-t"><b>Fin de partie</b><span>Record battu !</span></span></div>
+        <div class="ascreen">
+          <div class="a-end">
+            <div class="a-medal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8.5 20h7M10 17h4l.5 3h-5z"/></svg></div>
+            <h4>Gagné&nbsp;!</h4>
+            <div class="rec">★ NOUVEAU RECORD · 0:48</div>
+            <div class="a-score">
+              <div class="sc"><b>0:48</b><span>Temps</span></div>
+              <div class="sc"><b>14</b><span>Coups</span></div>
+              <div class="sc"><b>71%</b><span>Précision</span></div>
+            </div>
+            <div class="a-cta" style="margin-top:6px;">↻ Rejouer le défi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————— SCÉNARIMAGE B — ROGER / CALME ———————————— -->
+<section class="scene calme">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="persona">
+        <div class="ptop">
+          <div class="avatar" style="background: linear-gradient(150deg,#5b8a5a,#e8a04b);">R</div>
+          <div><h3>Roger Lapointe</h3><div class="ptag">Personnage 2</div></div>
+        </div>
+        <dl>
+          <div class="prow"><dt>Traits</dt><dd>68 ans, retraité, patient, soucieux de garder l'esprit vif.</dd></div>
+          <div class="prow"><dt>Techno</dt><dd>Modéré — tablette surtout, préfère gros boutons et textes lisibles.</dd></div>
+          <div class="prow"><dt>Domaine</dt><dd>Joue pour le plaisir et la mémoire, pas pour la compétition.</dd></div>
+        </dl>
+        <div class="goal"><b>But</b>Une partie détendue, sans pression, avec des encouragements clairs.</div>
+      </div>
+      <div class="scene-intro">
+        <div class="snum">Scénarimage B — Direction « calme »</div>
+        <h2>Prendre son temps, en <em>douceur</em>.</h2>
+        <p>Direction claire et apaisante : verts sauge, touches ambrées, typographie ronde et généreuse. Grandes cartes, beaucoup d'espace négatif, rétroaction bienveillante. Aucune horloge.</p>
+        <span class="theme-chip">Thème <span class="sw"><i style="background:#f0f4ec"></i><i style="background:#5b8a5a"></i><i style="background:#e8a04b"></i></span> Ronde · claire · spacieuse</span>
+      </div>
+    </div>
+
+    <div class="strip">
+      <!-- B1 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">1</span><span class="sc-t"><b>Choisir en douceur</b><span>Grandes options lisibles</span></span></div>
+        <div class="cscreen">
+          <div class="c-top"><div class="c-logo">Paires</div><div class="c-av"></div></div>
+          <div class="c-h">Bonjour&nbsp;! On joue&nbsp;?</div>
+          <div class="c-sub">Choisissez votre niveau</div>
+          <div class="c-levels">
+            <div class="c-lv sel"><div><b>Débutant</b><br><span>6 paires · tout en douceur</span></div><div class="dot"></div></div>
+            <div class="c-lv"><div><b>Intermédiaire</b><br><span>8 paires</span></div><div class="dot"></div></div>
+          </div>
+          <div class="c-themes"><div class="c-th sel">Nature</div><div class="c-th">Symboles</div><div class="c-th">Formes</div></div>
+          <div class="c-cta">Commencer à jouer</div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- B2 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">2</span><span class="sc-t"><b>Jeu en cours</b><span>Sans chrono, encouragements</span></span></div>
+        <div class="cscreen">
+          <div class="c-statbar">
+            <div class="cs"><b>2 / 6</b><br><span>Paires trouvées</span></div>
+            <div class="cs" style="text-align:right;"><b>7</b><br><span>Essais</span></div>
+          </div>
+          <div class="c-board">
+            <div class="c-card match">☀</div><div class="c-card">?</div><div class="c-card up">✿</div>
+            <div class="c-card">?</div><div class="c-card up">✿</div><div class="c-card match">☀</div>
+            <div class="c-card">?</div><div class="c-card">?</div><div class="c-card">?</div>
+            <div class="c-card match">🌙</div><div class="c-card">?</div><div class="c-card match">🌙</div>
+          </div>
+          <div class="c-toast">Bien joué&nbsp;! Encore 4 paires 🌿</div>
+        </div>
+      </div>
+
+      <div class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+
+      <!-- B3 -->
+      <div class="frame-col">
+        <div class="step-cap"><span class="sc-n">3</span><span class="sc-t"><b>Fin de partie</b><span>Félicitations chaleureuses</span></span></div>
+        <div class="cscreen">
+          <div class="c-end">
+            <div class="c-medal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+            <h4>Félicitations Roger&nbsp;!</h4>
+            <p>Vous avez retrouvé les 6 paires. Bel exercice de mémoire&nbsp;!</p>
+            <div class="big"><b>9</b><span>Essais au total</span></div>
+            <div class="c-cta">Rejouer une partie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————— DIFFÉRENCES + GESTALT + LIEN ———————————— -->
+<section class="diffs">
+  <div class="wrap">
+    <h2>Deux directions, un <em>prototype</em>.</h2>
+    <p class="lead">Générer deux alternatives opposées permet de tester des ambiances et des interactions très différentes, puis de retenir le meilleur des deux dans le prototype jouable.</p>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <h4>Ce qui les oppose</h4>
+        <table><tbody>
+          <tr><td>Palette</td><td>A : violet sombre + lime/cyan (arcade) · B : sauge + ambre (calme)</td></tr>
+          <tr><td>Typographie</td><td>A : Space Grotesk géométrique · B : Nunito ronde et douce</td></tr>
+          <tr><td>Densité</td><td>A : grille 5×4 compacte, chrono · B : grosses cartes, espace négatif généreux</td></tr>
+          <tr><td>Rétroaction</td><td>A : nerveuse, score/record · B : bienveillante, encouragements nommés</td></tr>
+          <tr><td>Interaction</td><td>A : rapidité, mode Défi chronométré · B : mode Détente, aucune horloge</td></tr>
+        </tbody></table>
+      </div>
+      <div class="diff-card">
+        <h4>Ce que le prototype final retient</h4>
+        <table><tbody>
+          <tr><td>De A</td><td>Le mode Défi chronométré, les records, la grille dense pour le niveau avancé (objectif d'Élodie).</td></tr>
+          <tr><td>De B</td><td>Le mode Détente sans chrono, les grandes cartes lisibles, la rétroaction positive (objectif de Roger).</td></tr>
+          <tr><td>Synthèse</td><td>Un seul jeu où l'on choisit niveau, thème <i>et</i> mode — Détente ou Défi — dans l'identité chaleureuse du portfolio.</td></tr>
+          <tr><td>Résultat</td><td><a href="jeu/index.html" style="color:var(--accent);font-weight:600;text-decoration:none;">Jouer au prototype haute-fidélité →</a></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="gestalt">
+      <span class="gp">Similarité — cartes identiques</span>
+      <span class="gp">Proximité — grille régulière</span>
+      <span class="gp">Figure/fond — carte vs plateau</span>
+      <span class="gp">Fermeture — retournement</span>
+      <span class="gp">Région commune — paires liées</span>
+    </div>
+  </div>
+</section>
+
+<footer class="pfoot">
+  <div class="wrap">
+    <span>Conçu par Jad Kebal · SEG3525</span>
+    <span><a href="jeu/index.html">Jouer →</a> · <a href="index.html">Portfolio →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
